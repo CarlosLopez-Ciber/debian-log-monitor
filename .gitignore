@@ -1,0 +1,69 @@
+# ==============================================================================
+# 1. Archivos locales del curso / consigna (no deben subirse a GitHub)
+# ==============================================================================
+/Requerimientos.md
+/*Rúbrica*.pdf
+/*Rubrica*.pdf
+*.pdf
+*.docx
+*.xlsx
+*.pptx
+/notas_locales/
+*.local.md
+
+# ==============================================================================
+# 2. Obsidian y plugins de boveda (proteccion total)
+# ==============================================================================
+.obsidian/
+.trash/
+.makemd/
+.smart-env/
+.space/
+.stfolder/
+*.canvas
+*.excalidraw
+*.excalidraw.md
+workspace.json
+workspace-mobile.json
+
+# ==============================================================================
+# 3. Estado de ejecucion, logs, reportes y temporales del monitor
+# ==============================================================================
+state/
+var/
+reports/
+logs/
+tmp/
+*.log
+*.tsv
+*.jsonl
+*.tmp
+*.bak
+*.lock
+*.pid
+*.state
+*.out
+
+# ==============================================================================
+# 4. Configuraciones locales y posibles secretos (OPSEC)
+# ==============================================================================
+.env
+.env.*
+config/*.local.conf
+*.secret
+*.key
+*.pem
+
+# ==============================================================================
+# 5. Sistemas operativos y editores (Windows / Linux / macOS)
+# ==============================================================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
