@@ -1,0 +1,26 @@
+[Unit]
+Description=Generacion diaria de informes de incidentes (debian-log-monitor)
+Documentation=file:///opt/debian-log-monitor/README.md
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+WorkingDirectory=/opt/debian-log-monito
+ExecStart=/opt/debian-log-monitor/bin/log_report.sh --config /etc/debian-log-monitor/monitor.conf --period daily --format html --quiet
+ExecStart=/opt/debian-log-monitor/bin/log_report.sh --config /etc/debian-log-monitor/monitor.conf --period daily --format md --quiet
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=debian-log-report
+
+# Endurecimiento basico del servicio en Debian
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/debian-log-monitor /tmp
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true

@@ -1,0 +1,11 @@
+# Politica de rotacion de bitacoras internas y bandeja de alertas para debian-log-monito
+/var/log/debian-log-monitor/*.log {
+    weekly
+    rotate 8
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    create 0640 root adm
+}
