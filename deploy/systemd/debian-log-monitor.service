@@ -1,0 +1,25 @@
+[Unit]
+Description=Monitor incremental de logs y deteccion de incidentes (debian-log-monitor)
+Documentation=file:///opt/debian-log-monitor/README.md
+After=network.target local-fs.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+WorkingDirectory=/opt/debian-log-monito
+ExecStart=/opt/debian-log-monitor/bin/log_monitor.sh --config /etc/debian-log-monitor/monitor.conf --rules /etc/debian-log-monitor/rules.conf --quiet
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=debian-log-monito
+
+# Endurecimiento basico del servicio en Debian
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/debian-log-monitor /var/log/debian-log-monitor /tmp
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
