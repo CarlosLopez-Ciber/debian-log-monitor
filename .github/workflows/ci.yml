@@ -1,0 +1,69 @@
+name: CI Debian QA
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'feat/**'
+      - 'test/**'
+  pull_request:
+
+jobs:
+  debian-qa:
+    name: Validacion y pruebas en Debian Bookworm
+    runs-on: ubuntu-latest
+    container:
+      image: debian:bookworm
+
+    steps:
+      - name: Instalar dependencias del sistema en Debian
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            bash \
+            gawk \
+            coreutils \
+            util-linux \
+            grep \
+            sed \
+            shellcheck \
+            bsdextrautils \
+            git \
+            ca-certificates
+
+      - name: Obtener codigo fuente del repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar finales de linea LF y sintaxis Bash
+        run: |
+          set -Eeuo pipefail
+          for f in lib/*.sh bin/*.sh config/*.conf tests/*.sh; do
+            if grep -q $'\r' "$f"; then
+              echo "Error: se encontro fin de linea CRLF en $f" >&2
+              exit 1
+            fi
+          done
+          while IFS= read -r f; do
+            if grep -q $'\r' "$f"; then
+              echo "Error: se encontro fin de linea CRLF en $f" >&2
+              exit 1
+            fi
+          done < <(find deploy -type f | sort)
+
+          for f in lib/*.sh bin/*.sh tests/*.sh; do
+            bash -n "$f"
+          done
+
+      - name: Ejecutar analisis estatico con ShellCheck
+        run: |
+          shellcheck -x bin/*.sh lib/*.sh tests/*.sh
+
+      - name: Ejecutar suite de pruebas automatizadas
+        run: |
+          chmod +x bin/*.sh tests/run_tests.sh
+          bash tests/run_tests.sh
+
+      - name: Verificar entorno con log_setup.sh --check
+        run: |
+          bash bin/log_setup.sh --check
