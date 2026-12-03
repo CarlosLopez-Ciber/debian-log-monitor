@@ -1,0 +1,12 @@
+[Unit]
+Description=Temporizador de escaneo incremental de debian-log-monitor cada 5 minutos
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=15s
+Persistent=true
+Unit=debian-log-monitor.service
+
+[Install]
+WantedBy=timers.target
