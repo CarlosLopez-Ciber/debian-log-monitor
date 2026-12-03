@@ -1,0 +1,9 @@
+# Tareas programadas de debian-log-monitor para /etc/cron.d/
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Escaneo incremental de logs cada 5 minutos
+*/5 * * * * root /opt/debian-log-monitor/bin/log_monitor.sh --config /etc/debian-log-monitor/monitor.conf --rules /etc/debian-log-monitor/rules.conf --quiet
+
+# Generacion de informe diario en HTML y Markdown a las 23:55
+55 23 * * * root /opt/debian-log-monitor/bin/log_report.sh --config /etc/debian-log-monitor/monitor.conf --period daily --format html --quiet && /opt/debian-log-monitor/bin/log_report.sh --config /etc/debian-log-monitor/monitor.conf --period daily --format md --quiet
